@@ -35,7 +35,7 @@ RSS feed，寫入 Supabase `kaf_posts` 表，再用 Claude Haiku 5.5 翻譯未�
 - `ingest.yml` 不得加回 `schedule:`（被停用的 workflow 也會拒絕 workflow_dispatch，外部觸發會一起斷）。
 - 10/1 前的貼文已刪除，`scripts/lib/retention.ts` 擋回流；不要繞過。
 - 金鑰只放 gitignored 的 `.env`（名稱見 `.env.example`）或 Actions secrets，絕不進 git。rss.app feed id 也算（付費能力）：程式碼只寫 key（`feedUrl('rim')`），id 放 `RSS_FEEDS`。
-- Path-type constraints are mirrored in `kit.toml [protected]`; keep the two in sync (one glob per line).
+- Only never-edit paths (any edit is wrong: applied migrations, raw source files) are mirrored in `kit.toml [protected]`, one glob per line; a rule about how to change a file stays prose here.
 
 ## Conventions
 
