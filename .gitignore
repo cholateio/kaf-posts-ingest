@@ -8,6 +8,9 @@ dist
 # WSL: Windows 複製檔案時帶出的 alternate data stream
 *:Zone.Identifier
 
+# Local DB row backups; never commit
+backups/
+
 # >>> kit v5 (managed block — edit outside the markers) >>>
 .claude/
 .codex/
