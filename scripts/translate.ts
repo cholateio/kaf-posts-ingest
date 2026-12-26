@@ -120,7 +120,7 @@ Given a Japanese tweet, return:
 3. "grammar": Extract 1-3 key grammar patterns from the text. Each has "pattern" (the grammar pattern as used in the text, e.g. "〜してくれて") and "meaning" (explanation in Traditional Chinese, e.g. "為我做了〜（感恩語氣）"). Focus on conjugations, particles, sentence-ending forms, and connecting patterns that help learners understand sentence structure. If the text is too simple, return an empty array.`;
 
 // `annotated` (furigana segments) was dropped from the schema 2026-10-10:
-// the Reader never rendered it (react-tweet owns the body DOM) and it was a
+// the Reader never rendered it and it was a
 // large share of output tokens. The kaf_posts column itself was dropped by
 // kaf-observatory migration 0009 (2026-10-14).
 interface TranslationResult {
