@@ -45,7 +45,7 @@ The feeds, channel list and filters are written for KAF and the KAMITSUBAKI rost
 
 ```
 your scheduler, hourly ──► GitHub Actions "Ingest" (workflow_dispatch)
-   fetch      rss.app X feeds ──► relevance filter ──► kaf_posts
+   fetch      rss.app X feeds ──► dedupe, date cutoff ──► kaf_posts
    translate  untranslated rows ──► Claude Haiku ──► translation, vocabulary, grammar
    streams    YouTube playlists + tweet links ──► YouTube Data API ──► kaf_streams
 ```

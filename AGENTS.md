@@ -25,7 +25,7 @@ RSS feed，寫入 Supabase `kaf_posts` 表，再用 Claude Haiku 5.5 翻譯未�
 - `scripts/fetch.ts` — 抓 SOURCES 內 8 個 rss.app 帳號 feed（花譜 2 帳號 + 6 位成員主帳號；rss.app 已不能新建 X feed），去重後 insert 進 `kaf_posts`；每個看到該列的 feed 把自己的歸屬併進 `seen_in`（`feedRank.memberships`），`feed_type` = rank 最高的 owner
 - `scripts/translate.ts` — 取未翻譯列（每輪 ≤10 硬上限，tier 依 `seen_in`：official → V.W.P 成員 rim/harusaruhi/isekaijoucho/koko（成員只翻 2026-11-20 起的貼文，不補翻））跑 Claude（或 Gemini），回寫翻譯欄位
 - `scripts/streams.ts` — 直播時程發現：名冊頻道 UULV/UULF RSS + 推文連結 → `videos.list` → upsert `kaf_streams`（見 `docs/DEVELOPMENT.md`「Streams」）
-- `scripts/lib/` — 純函式（`videoIds` / `rssDiscovery` / `youtube` / `assembleRows` / `membersOnly` / `tweetBody` / `tweetAuthor` / `translateInput` / `translateProvider` / `feedRank` / `feedHealth` / `stripNul` / `feeds`）+ `__tests__/`
+- `scripts/lib/` — 純函式（`videoIds` / `rssDiscovery` / `youtube` / `assembleRows` / `membersOnly` / `tweetBody` / `tweetAuthor` / `translateInput` / `translateProvider` / `feedRank` / `feedHealth` / `retention` / `stripNul` / `feeds`）+ `__tests__/`
 - `.github/workflows/ingest.yml` — 唯一 CI workflow：workflow_dispatch（由外部排程器觸發）+ secrets
 - `.env.example` — 本地開發 key 範本（SUPABASE_URL / SUPABASE_SERVICE_KEY / ANTHROPIC_API_KEY / TRANSLATE_PROVIDER / GEMINI_API_KEY / YOUTUBE_API_KEY / RSS_FEEDS）
 - `docs/specs/` — spec 入口（目前空）

@@ -45,7 +45,7 @@ feed、頻道清單和過濾條件都是針對 KAF 和 KAMITSUBAKI 的成員名�
 
 ```
 你的排程器，每小時 ──► GitHub Actions "Ingest" (workflow_dispatch)
-   fetch      rss.app X feed ──► 相關性過濾 ──► kaf_posts
+   fetch      rss.app X feed ──► 去重、日期過濾 ──► kaf_posts
    translate  未翻譯的列 ──► Claude Haiku ──► translation, vocabulary, grammar
    streams    YouTube 播放清單 + 推文連結 ──► YouTube Data API ──► kaf_streams
 ```
